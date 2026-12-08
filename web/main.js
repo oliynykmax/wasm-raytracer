@@ -136,9 +136,6 @@ function uploadMain(packed, count) {
   W.set_scene(count);
 }
 
-const hashBuf = await crypto.subtle.digest('SHA-256', bytes);
-const hash = [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-
 // ---------- Hotbar with icons rendered by the same wasm ----------
 const hotbar = $('hotbar');
 // Linear HDR -> sRGB-ish byte via ACES and a gamma lookup table.
@@ -655,9 +652,6 @@ navigator.userAgentData?.getHighEntropyValues?.(['architecture', 'bitness']).the
   if (v.architecture) arch = `${v.architecture}${v.bitness ? '-' + v.bitness : ''}`;
 }).catch(() => {});
 $('device').textContent = `${browser} · ${os}`;
-$('hash').textContent = hash.slice(0, 16);
-$('hash').title = `SHA-256 of raytracer.wasm (${bytes.byteLength.toLocaleString()} bytes): ${hash}`;
-$('size').textContent = `${(bytes.byteLength / 1024).toFixed(0)} KB`;
 
 function updateStats(now) {
   if (now - statT < 500) return;

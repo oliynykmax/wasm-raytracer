@@ -86,7 +86,7 @@
   .mbtn.small { width: 44px; height: 44px; font-size: 16px; }
   .mbtn:active { background: rgba(255,211,77,.4); }
   body.touch .slot { width: 40px; height: 40px; padding: 2px; border-width: 2px; }
-  @media (max-height: 500px), (max-width: 600px) { #help, #hud .row:first-of-type { display: none; } #hud { font-size: 10.5px; padding: 7px 9px; max-width: 250px; } #hud h1 { font-size: 11px; } }
+  @media (max-height: 500px), (max-width: 600px) { #help { display: none; } #hud { font-size: 10.5px; padding: 7px 9px; max-width: 250px; } #hud h1 { font-size: 11px; } }
   @media (max-width: 420px) { body.touch .slot { width: 36px; height: 36px; } #hud { font-size: 11px; } }
 </style>
 </head>
@@ -98,7 +98,6 @@
 
 <div id="hud">
   <h1>WASM PATH TRACER</h1>
-  <div class="row">Rust → wasm32 · <b id="size"></b> · sha256 <b id="hash"></b></div>
   <div class="row">Running on <b id="device"></b></div>
   <div class="row">Renderer <b id="backend"></b></div>
   <div id="stats">starting…</div>
@@ -125,8 +124,7 @@
 <div id="start" class="hidden-on-load">
   <div class="card">
     <h2>Path tracing in WebAssembly</h2>
-    <p>Every pixel is computed by a Rust path tracer, compiled once to a single <b>.wasm</b> file and running on every CPU core through Web Workers.</p>
-    <p>The same binary runs on phones, laptops, x86 and ARM.</p>
+    <p>Fly through the scene and place or break objects. Every pixel is path traced.</p>
     <p style="color:#fff;margin-top:14px"><b>Click or tap to fly</b></p>
   </div>
 </div>
